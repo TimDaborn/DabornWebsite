@@ -54,12 +54,12 @@ const timPhotos = [
 ];
 
 const emilyPhotos = [
-    "photo1.jpeg",
-    "photo2.jpeg",
-    "photo3.jpeg",
-    "photo4.jpeg",
-    "photo5.jpeg",
-    "photo6.jpeg",
+    "photo1.jpg",
+    "photo2.jpg",
+    "photo3.jpg",
+    "photo4.jpg",
+    "photo5.jpg",
+    "photo6.jpg",
     "Photo7.jpg",
     "photo8.jpg"
 ];
@@ -280,6 +280,6 @@ document.addEventListener(
 
         setupNavigation();
 
-        setupParallax();
+        //setupParallax();
     }
 );
