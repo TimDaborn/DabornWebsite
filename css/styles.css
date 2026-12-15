@@ -1,0 +1,586 @@
+/* =====================================================
+   BOTZILLA 3000 LOG
+   Christmas Roundup 2026
+   Sway-inspired scrapbook stylesheet
+===================================================== */
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+:root {
+
+    --paper: #faf7f2;
+    --paper-dark: #f1ece3;
+
+    --text: #2c2c2c;
+    --muted: #666666;
+
+    --accent: #365d8d;
+
+    --shadow-soft:
+        0 15px 40px rgba(0, 0, 0, 0.08);
+
+    --shadow-photo:
+        0 12px 35px rgba(0, 0, 0, 0.18);
+
+    --max-width: 900px;
+}
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    margin: 0;
+    padding: 0;
+
+    background: var(--paper);
+
+    color: var(--text);
+
+    font-family:
+        "Segoe UI",
+        system-ui,
+        sans-serif;
+
+    line-height: 1.7;
+}
+
+/* =====================================================
+   PAPER TEXTURE
+===================================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0.03;
+
+    background-image:
+        radial-gradient(
+            circle,
+            #000 1px,
+            transparent 1px
+        );
+
+    background-size: 10px 10px;
+}
+
+/* =====================================================
+   COVER SECTION
+===================================================== */
+
+.cover {
+
+    position: relative;
+
+    height: 100vh;
+
+    min-height: 700px;
+
+    overflow: hidden;
+}
+
+.cover-image {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transform:
+        translateY(
+            var(--parallax-offset, 0px)
+        );
+
+    transition:
+        transform 0.1s linear;
+}
+
+.cover-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.35),
+            rgba(0,0,0,0.55)
+        );
+}
+
+.cover-content {
+
+    color: white;
+
+    text-align: center;
+
+    max-width: 800px;
+
+    padding: 2rem;
+}
+
+.cover-content h1 {
+
+    margin: 0.5rem 0;
+
+    font-size:
+        clamp(2.5rem, 7vw, 5rem);
+
+    letter-spacing: 0.05em;
+}
+
+.botzilla-label {
+
+    display: inline-block;
+
+    padding: 0.5rem 1rem;
+
+    border-radius: 999px;
+
+    background:
+        rgba(255,255,255,0.18);
+
+    backdrop-filter: blur(8px);
+
+    letter-spacing: 0.12em;
+
+    font-size: 0.9rem;
+}
+
+.scroll-button {
+
+    display: inline-block;
+
+    margin-top: 2rem;
+
+    color: white;
+
+    text-decoration: none;
+
+    border: 1px solid rgba(255,255,255,0.5);
+
+    border-radius: 999px;
+
+    padding: 1rem 1.6rem;
+
+    transition: 0.3s ease;
+}
+
+.scroll-button:hover {
+
+    background: white;
+
+    color: black;
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.floating-nav {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 1rem;
+
+    padding: 1rem;
+
+    background:
+        rgba(250,247,242,0.90);
+
+    backdrop-filter: blur(12px);
+}
+
+.floating-nav a {
+
+    text-decoration: none;
+
+    color: var(--muted);
+
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.floating-nav a:hover {
+
+    color: var(--accent);
+}
+
+.floating-nav a.active {
+
+    color: var(--accent);
+}
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+
+.intro-section,
+.story-section,
+.final-section {
+
+    padding: 6rem 1.5rem;
+}
+
+.person-section {
+
+    padding-bottom: 6rem;
+}
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.paper-card,
+.content-card {
+
+    max-width: var(--max-width);
+
+    margin: 0 auto;
+
+    background: white;
+
+    padding: 3rem;
+
+    border-radius: 24px;
+
+    box-shadow: var(--shadow-soft);
+}
+
+/* =====================================================
+   HERO IMAGES
+===================================================== */
+
+.hero-container {
+
+    position: relative;
+
+    margin-bottom: 3rem;
+}
+
+.section-hero {
+
+    width: 100%;
+
+    height: 85vh;
+
+    min-height: 550px;
+
+    object-fit: cover;
+
+    transform:
+        translateY(
+            var(--parallax-offset, 0px)
+        );
+
+    transition:
+        transform 0.1s linear;
+}
+
+.hero-title {
+
+    position: absolute;
+
+    left: 8%;
+    bottom: 8%;
+
+    color: white;
+
+    text-shadow:
+        0 4px 20px rgba(0,0,0,.5);
+}
+
+.hero-title span {
+
+    display: block;
+
+    letter-spacing: 0.15em;
+
+    margin-bottom: 0.5rem;
+}
+
+.hero-title h2 {
+
+    margin: 0;
+
+    font-size:
+        clamp(3rem, 8vw, 7rem);
+}
+
+/* =====================================================
+   LOG ENTRIES
+===================================================== */
+
+.log-entry {
+
+    margin-bottom: 1.5rem;
+}
+
+.agent {
+
+    display: inline-block;
+
+    margin-bottom: 0.4rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.04em;
+}
+
+.orchestrator .agent {
+
+    color: #3b82f6;
+}
+
+.analyst .agent {
+
+    color: #d97706;
+}
+
+.diary .agent {
+
+    color: #16a34a;
+}
+
+.good .agent {
+
+    color: #9333ea;
+}
+
+.tim .agent {
+
+    color: #b91c1c;
+}
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.content-card p {
+
+    margin-bottom: 1rem;
+}
+
+strong {
+
+    color: #23476f;
+}
+
+/* =====================================================
+   SCRAPBOOK GALLERIES
+===================================================== */
+
+.photo-stack {
+
+    position: relative;
+
+    max-width: 1200px;
+
+    margin: 4rem auto 0;
+
+    min-height: 1000px;
+
+    padding: 2rem;
+}
+
+.photo-stack img {
+
+    position: absolute;
+
+    width: 280px;
+
+    border: 12px solid white;
+
+    background: white;
+
+    box-shadow: var(--shadow-photo);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.photo-stack img:hover {
+
+    transform:
+        scale(1.05)
+        rotate(0deg)
+        !important;
+
+    z-index: 999;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.25);
+}
+
+/* =====================================================
+   FADE IN ANIMATION
+===================================================== */
+
+.fade-in {
+
+    opacity: 0;
+
+    transform:
+        translateY(40px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.fade-in.visible {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+/* =====================================================
+   ERRORS
+===================================================== */
+
+.load-error {
+
+    color: red;
+
+    font-weight: bold;
+}
+
+/* =====================================================
+   CHRISTMAS MESSAGE
+===================================================== */
+
+.christmas-message {
+
+    margin-top: 3rem;
+
+    text-align: center;
+}
+
+.christmas-message h3 {
+
+    font-size: 2rem;
+
+    color: var(--accent);
+
+    margin-bottom: 0;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+
+    text-align: center;
+
+    padding: 3rem 1rem;
+
+    color: var(--muted);
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .photo-stack {
+
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        gap: 1.5rem;
+
+        min-height: auto;
+    }
+
+    .photo-stack img {
+
+        position: relative !important;
+
+        width: 100%;
+
+        max-width: 500px;
+
+        margin: auto;
+
+        transform: none !important;
+    }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .cover {
+
+        min-height: 600px;
+    }
+
+    .paper-card,
+    .content-card {
+
+        padding: 1.6rem;
+    }
+
+    .section-hero {
+
+        height: 60vh;
+    }
+
+    .hero-title h2 {
+
+        font-size: 3rem;
+    }
+
+    .floating-nav {
+
+        gap: 0.6rem;
+    }
+
+    .floating-nav a {
+
+        font-size: 0.9rem;
+    }
+}
