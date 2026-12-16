@@ -179,6 +179,8 @@ body::before {
 
     justify-content: flex-start;
 
+    pointer-events: none;
+
     background:
         linear-gradient(
             90deg,
@@ -198,6 +200,8 @@ body::before {
     width: min(32vw, 420px);
 
     margin-left: clamp(1rem, 4vw, 4rem);
+
+    pointer-events: auto;
 
     text-align: left;
 }
