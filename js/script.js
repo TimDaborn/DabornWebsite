@@ -280,6 +280,6 @@ document.addEventListener(
 
         setupNavigation();
 
-        //setupParallax();
+        setupParallax();
     }
 );
