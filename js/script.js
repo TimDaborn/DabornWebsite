@@ -60,7 +60,7 @@ const emilyPhotos = [
     "photo4.jpg",
     "photo5.jpg",
     "photo6.jpg",
-    "Photo7.jpg",
+    "photo7.jpg",
     "photo8.jpg"
 ];
 
