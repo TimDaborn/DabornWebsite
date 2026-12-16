@@ -230,21 +230,45 @@ function setupParallax() {
             ".cover-image, .section-hero"
         );
 
+    function updateParallax() {
+
+        heroes.forEach(hero => {
+
+            const container =
+                hero.closest(".cover, .hero-container");
+
+            if (!container) return;
+
+            const bounds =
+                container.getBoundingClientRect();
+
+            const progress = Math.min(
+                Math.max(
+                    (window.innerHeight - bounds.top)
+                        / (window.innerHeight + bounds.height),
+                    0
+                ),
+                1
+            );
+
+            hero.style.setProperty(
+                "--parallax-offset",
+                `${progress * container.clientHeight * 0.1}px`
+            );
+        });
+    }
+
+    updateParallax();
+
     window.addEventListener(
         "scroll",
-        () => {
-
-            const scroll =
-                window.pageYOffset;
-
-            heroes.forEach(hero => {
-
-                hero.style.transform =
-                    `translateY(${scroll * 0.15}px)`;
-            });
-
-        },
+        updateParallax,
         { passive: true }
+    );
+
+    window.addEventListener(
+        "resize",
+        updateParallax
     );
 }
 
