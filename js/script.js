@@ -77,6 +77,164 @@ const michaelPhotos = [
 // SCRAPBOOK GALLERY
 // =====================================
 
+function getStackRotation(index) {
+
+    if (index === 0) return 0;
+
+    const angle =
+        Math.ceil(index / 2) * 1.2;
+
+    return index % 2 === 1
+        ? -angle
+        : angle;
+}
+
+function updatePhotoStack(gallery) {
+
+    const photos =
+        Array.from(gallery.querySelectorAll("img"));
+
+    photos.forEach((photo, index) => {
+
+        const depth =
+            index * 6;
+
+        photo.style.setProperty(
+            "--stack-x",
+            `${depth}px`
+        );
+
+        photo.style.setProperty(
+            "--stack-y",
+            `${depth}px`
+        );
+
+        photo.style.setProperty(
+            "--stack-rotation",
+            `${getStackRotation(index)}deg`
+        );
+
+        photo.style.zIndex =
+            `${photos.length - index}`;
+
+        photo.classList.toggle(
+            "is-top",
+            index === 0
+        );
+
+        photo.tabIndex =
+            index === 0 ? 0 : -1;
+    });
+}
+
+function moveTopPhotoToBack(
+    gallery,
+    photo,
+    keepFocus = false
+) {
+
+    if (
+        window.innerWidth < 1000
+        || gallery.dataset.animating
+        || gallery.firstElementChild !== photo
+    ) {
+        return;
+    }
+
+    const photos =
+        Array.from(gallery.querySelectorAll("img"));
+
+    const lastIndex =
+        photos.length - 1;
+
+    if (lastIndex < 1) return;
+
+    if (
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
+
+        gallery.appendChild(photo);
+
+        updatePhotoStack(gallery);
+
+        if (keepFocus) {
+            gallery.firstElementChild.focus({
+                preventScroll: true
+            });
+        }
+
+        return;
+    }
+
+    gallery.dataset.animating = "true";
+
+    const depth =
+        lastIndex * 6;
+
+    photo.style.setProperty(
+        "--stack-x",
+        `${depth}px`
+    );
+
+    photo.style.setProperty(
+        "--stack-y",
+        `${depth}px`
+    );
+
+    photo.style.setProperty(
+        "--stack-rotation",
+        `${getStackRotation(lastIndex)}deg`
+    );
+
+    let completed = false;
+
+    function finishMove(event) {
+
+        if (
+            event
+            && (
+                event.target !== photo
+                || event.propertyName !== "transform"
+            )
+        ) {
+            return;
+        }
+
+        if (completed) return;
+
+        completed = true;
+
+        photo.removeEventListener(
+            "transitionend",
+            finishMove
+        );
+
+        gallery.appendChild(photo);
+
+        updatePhotoStack(gallery);
+
+        delete gallery.dataset.animating;
+
+        if (keepFocus) {
+            gallery.firstElementChild.focus({
+                preventScroll: true
+            });
+        }
+    }
+
+    photo.addEventListener(
+        "transitionend",
+        finishMove
+    );
+
+    window.setTimeout(
+        () => finishMove(),
+        750
+    );
+}
+
 function createGallery(containerId, folder, photos) {
 
     const gallery =
@@ -100,34 +258,62 @@ function createGallery(containerId, folder, photos) {
 
         img.loading = "lazy";
 
-        img.classList.add("fade-in");
+        img.classList.add(
+            mobile ? "fade-in" : "stack-photo"
+        );
 
         if (!mobile) {
 
-            const angles = [
-                -9,
-                -6,
-                -3,
-                 4,
-                 8,
-                -7,
-                 7,
-                -5,
-                10
-            ];
+            img.setAttribute("role", "button");
 
-            img.style.left =
-                `${40 + ((index % 4) * 210)}px`;
+            img.setAttribute(
+                "aria-label",
+                `${img.alt}. Activate to show the next photo.`
+            );
 
-            img.style.top =
-                `${40 + (Math.floor(index / 4) * 220)}px`;
+            img.addEventListener(
+                "click",
+                () => moveTopPhotoToBack(gallery, img)
+            );
 
-            img.style.transform =
-                `rotate(${angles[index % angles.length]}deg)`;
+            img.addEventListener(
+                "keydown",
+                event => {
+
+                    if (
+                        event.key === "Enter"
+                        || event.key === " "
+                    ) {
+                        event.preventDefault();
+
+                        moveTopPhotoToBack(
+                            gallery,
+                            img,
+                            true
+                        );
+                    }
+                }
+            );
         }
 
         gallery.appendChild(img);
     });
+
+    if (!mobile) {
+
+        gallery.classList.add(
+            "photo-stack--interactive"
+        );
+
+        gallery.setAttribute("role", "group");
+
+        gallery.setAttribute(
+            "aria-label",
+            `${folder} photos. Select the top photo to see the next.`
+        );
+
+        updatePhotoStack(gallery);
+    }
 }
 
 // =====================================

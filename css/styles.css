@@ -517,6 +517,13 @@ strong {
     padding: 2rem;
 }
 
+.photo-stack--interactive {
+
+    height: 760px;
+
+    min-height: 0;
+}
+
 .photo-stack img {
 
     position: absolute;
@@ -534,14 +541,33 @@ strong {
         box-shadow .35s ease;
 }
 
-.photo-stack img:hover {
+.photo-stack--interactive img {
+
+    left: 50%;
+    top: 50%;
+
+    width: min(560px, 52vw);
+    max-width: calc(100% - 5rem);
 
     transform:
-        scale(1.05)
-        rotate(0deg)
-        !important;
+        translate(
+            calc(-50% + var(--stack-x, 0px)),
+            calc(-50% + var(--stack-y, 0px))
+        )
+        rotate(var(--stack-rotation, 0deg));
 
-    z-index: 999;
+    transition:
+        transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.3s ease;
+}
+
+.photo-stack--interactive img.is-top {
+
+    cursor: pointer;
+}
+
+.photo-stack--interactive img.is-top:hover,
+.photo-stack--interactive img.is-top:focus-visible {
 
     box-shadow:
         0 25px 60px rgba(0,0,0,.25);
@@ -632,6 +658,21 @@ strong {
         min-height: auto;
     }
 
+    .photo-stack--interactive {
+
+        height: auto;
+    }
+
+    .photo-stack--interactive img {
+
+        left: auto;
+        top: auto;
+
+        z-index: auto !important;
+
+        cursor: auto;
+    }
+
     .photo-stack img {
 
         position: relative !important;
@@ -643,6 +684,14 @@ strong {
         margin: auto;
 
         transform: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .photo-stack--interactive img {
+
+        transition: none;
     }
 }
 
