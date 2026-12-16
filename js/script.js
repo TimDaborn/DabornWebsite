@@ -129,17 +129,20 @@ function updatePhotoStack(gallery) {
 
 function moveTopPhotoToBack(
     gallery,
-    photo,
     keepFocus = false
 ) {
 
     if (
         window.innerWidth < 1000
         || gallery.dataset.animating
-        || gallery.firstElementChild !== photo
     ) {
         return;
     }
+
+    const photo =
+        gallery.querySelector("img");
+
+    if (!photo) return;
 
     const photos =
         Array.from(gallery.querySelectorAll("img"));
@@ -273,7 +276,7 @@ function createGallery(containerId, folder, photos) {
 
             img.addEventListener(
                 "click",
-                () => moveTopPhotoToBack(gallery, img)
+                () => moveTopPhotoToBack(gallery)
             );
 
             img.addEventListener(
@@ -288,7 +291,6 @@ function createGallery(containerId, folder, photos) {
 
                         moveTopPhotoToBack(
                             gallery,
-                            img,
                             true
                         );
                     }
@@ -309,7 +311,7 @@ function createGallery(containerId, folder, photos) {
 
         gallery.setAttribute(
             "aria-label",
-            `${folder} photos. Select the top photo to see the next.`
+            `${folder} photos. Select any visible photo to see the next.`
         );
 
         updatePhotoStack(gallery);
