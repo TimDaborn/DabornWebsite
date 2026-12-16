@@ -253,7 +253,10 @@ function setupParallax() {
 
             hero.style.setProperty(
                 "--parallax-offset",
-                `${progress * container.clientHeight * 0.1}px`
+                `${progress * Math.min(
+                    container.clientWidth,
+                    container.clientHeight
+                ) * 0.2}px`
             );
         });
     }
